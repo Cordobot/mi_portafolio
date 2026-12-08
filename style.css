@@ -201,6 +201,13 @@ section {
     will-change: transform;
 }
 
+/* PC: el icono y "ANDROID DEVELOPER" van en una sola línea para que no se corten */
+@media (min-width: 768px) {
+    #intro-sub {
+        display: flex;
+    }
+}
+
 @keyframes fragment-move {
     from {
         transform: translate(var(--start-x), var(--start-y)) scale(0.5);
