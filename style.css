@@ -235,3 +235,40 @@ section {
         transform: translateX(0);
     }
 }
+
+/* Ajustes rápidos (se abren desde la barra de estado) */
+#quick-toggle {
+    height: 100%;
+    padding: 0 0.5rem;
+    margin-right: -0.5rem;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+#quick-toggle:hover, #quick-toggle[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+#quick-settings {
+    position: fixed;
+    top: 2.25rem;
+    right: 0.5rem;
+    z-index: 121;
+    width: min(18rem, calc(100vw - 1rem));
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 40px rgba(2, 6, 23, 0.35);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.75rem);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+#quick-settings.open {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+}

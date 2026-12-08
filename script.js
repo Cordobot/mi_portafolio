@@ -218,6 +218,7 @@ function init() {
     initScrollToTop();
     initScrollSpy();
     initStatusBar();
+    initQuickSettings();
     initRipple();
     initYear();
     initContactForm();
@@ -429,6 +430,22 @@ function initStatusBar() {
         battery.addEventListener('levelchange', update);
         battery.addEventListener('chargingchange', update);
     }).catch(() => { });
+}
+
+// Quick settings: tema, modo claro/oscuro e idioma
+function toggleQuickSettings(force) {
+    const panel = document.getElementById('quick-settings');
+    const open = panel.classList.toggle('open', force);
+    document.getElementById('quick-toggle').setAttribute('aria-expanded', open);
+}
+
+function initQuickSettings() {
+    // Se usa la ruta del evento porque los colores se vuelven a dibujar al elegir uno
+    document.addEventListener('click', e => {
+        const inside = e.composedPath().some(el => el.id === 'quick-settings' || el.id === 'quick-toggle');
+        if (!inside) toggleQuickSettings(false);
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleQuickSettings(false); });
 }
 
 // Snackbar
