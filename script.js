@@ -27,6 +27,8 @@ const translations = {
         libs_title: "Jetpack y librerías",
         specialties_title: "Especialidades",
         tools_title: "Otras Herramientas",
+        theme_chip: "Tema",
+        theme_hint: "Hazlo tuyo: cambia el color aquí",
         exp_title: "Experiencia Android",
         projects_title: "Proyectos Android",
         projects_hint: "Pasa el cursor sobre una app para verla funcionando. Cada una tiene su caso de estudio y las que lo permiten se instalan con un QR.",
@@ -123,6 +125,8 @@ const translations = {
         libs_title: "Jetpack and libraries",
         specialties_title: "Specialties",
         tools_title: "Other Tools",
+        theme_chip: "Theme",
+        theme_hint: "Make it yours: change the color here",
         exp_title: "Android Experience",
         projects_title: "Android Projects",
         projects_hint: "Hover over an app to see it running. Each one has a case study, and those that can be installed come with a QR code.",
@@ -219,6 +223,7 @@ function init() {
     initScrollSpy();
     initStatusBar();
     initQuickSettings();
+    initThemeHint();
     initBackground();
     initRipple();
     initYear();
@@ -437,6 +442,11 @@ function initStatusBar() {
 function toggleQuickSettings(force) {
     const panel = document.getElementById('quick-settings');
     const open = panel.classList.toggle('open', force);
+    if (open) {
+        hideThemeHint();
+        document.getElementById('quick-toggle').classList.remove('is-new');
+        try { localStorage.setItem('themeOpened', '1'); } catch (e) { }
+    }
     document.getElementById('quick-toggle').setAttribute('aria-expanded', open);
 }
 
@@ -465,6 +475,58 @@ function initBackground() {
         span.style.animationDelay = `${-Math.random() * duration}s`;
         container.appendChild(span);
     }
+}
+
+// Primera visita: el punto late y un globo invita a probar otro color
+let themeHintTimer;
+function hideThemeHint() {
+    clearTimeout(themeHintTimer);
+    const hint = document.getElementById('theme-hint');
+    if (!hint.classList.contains('show')) return;
+    hint.classList.remove('show');
+    try { localStorage.setItem('themeHintSeen', '1'); } catch (e) { }
+}
+
+function initThemeHint() {
+    let seen = false, opened = false;
+    try {
+        seen = localStorage.getItem('themeHintSeen') === '1';
+        opened = localStorage.getItem('themeOpened') === '1';
+    } catch (e) { }
+    if (!opened) document.getElementById('quick-toggle').classList.add('is-new');
+    if (seen) return;
+
+    const hint = document.getElementById('theme-hint');
+    const swatches = document.getElementById('theme-hint-swatches');
+    const current = Number(document.documentElement.dataset.hue);
+    PALETTES.filter(p => p.hue !== current).slice(0, 5).forEach(p => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.style.background = `oklch(62% 0.16 ${p.hue})`;
+        button.setAttribute('aria-label', p[currentLang]);
+        button.title = p[currentLang];
+        button.addEventListener('click', () => {
+            applyPalette(p.hue);
+            try { localStorage.setItem('palette', p.hue); } catch (e) { }
+            renderPalette();
+            hideThemeHint();
+        });
+        swatches.appendChild(button);
+    });
+
+    document.getElementById('theme-hint-close').addEventListener('click', hideThemeHint);
+    const countdown = () => { themeHintTimer = setTimeout(hideThemeHint, 10000); };
+    hint.addEventListener('mouseenter', () => clearTimeout(themeHintTimer));
+    hint.addEventListener('mouseleave', countdown);
+    // Aparece cuando termina la animación de entrada
+    themeHintTimer = setTimeout(() => {
+        if (document.getElementById('quick-settings').classList.contains('open')) return;
+        const chip = document.querySelector('.theme-chip').getBoundingClientRect();
+        const arrow = hint.getBoundingClientRect().right - (chip.left + chip.width / 2) - 8;
+        hint.style.setProperty('--arrow-right', `${arrow}px`);
+        hint.classList.add('show');
+        countdown();
+    }, 5500);
 }
 
 // Snackbar
