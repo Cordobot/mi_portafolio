@@ -356,3 +356,10 @@ section {
         max-width: 34rem;
     }
 }
+
+/* Botón de contacto contraído: cuadrado y con el ícono centrado */
+#fab-contact.collapsed {
+    gap: 0;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
