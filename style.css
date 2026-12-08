@@ -336,3 +336,23 @@ section {
         filter: opacity(0.55);
     }
 }
+
+/* Avatar sin marco: se funde con la página sobre un halo del color del tema */
+.hero-art::before {
+    content: '';
+    position: absolute;
+    inset: -12%;
+    background: radial-gradient(closest-side, var(--color-emerald-500, #10b981), transparent);
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+.dark .hero-art img {
+    filter: drop-shadow(0 0 18px rgba(148, 163, 184, 0.22));
+}
+
+@media (min-width: 1280px) {
+    .hero-art {
+        max-width: 34rem;
+    }
+}
