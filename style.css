@@ -272,3 +272,67 @@ section {
     opacity: 1;
     transform: translateY(0);
 }
+
+/* Fondo animado de la página (solo usa transform y opacity para no pesar) */
+#bg-fx {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bg-glow {
+    position: absolute;
+    width: 55vmax;
+    height: 55vmax;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--color-emerald-500, #10b981) 0%, transparent 65%);
+    opacity: 0.16;
+    animation: glow-drift 18s ease-in-out infinite alternate;
+}
+
+.bg-glow:nth-child(1) { top: -20vmax; left: -10vmax; }
+.bg-glow:nth-child(2) { top: 30%; right: -25vmax; animation-duration: 23s; animation-delay: -8s; background: radial-gradient(circle, var(--color-teal-400, #2dd4bf) 0%, transparent 65%); }
+.bg-glow:nth-child(3) { bottom: -30vmax; left: 20%; animation-duration: 27s; animation-delay: -15s; background: radial-gradient(circle, #8b5cf6 0%, transparent 65%); opacity: 0.12; }
+
+@keyframes glow-drift {
+    from { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(18vw, 12vh) scale(1.2); }
+    to   { transform: translate(-10vw, 22vh) scale(0.9); }
+}
+
+.bg-code {
+    position: absolute;
+    top: 100%;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    color: var(--color-emerald-600, #059669);
+    opacity: 0;
+    animation: code-rise linear infinite;
+}
+
+.dark .bg-code {
+    color: var(--color-emerald-400, #34d399);
+}
+
+@keyframes code-rise {
+    from { transform: translateY(0); opacity: 0; }
+    10%, 85% { opacity: 0.38; }
+    to   { transform: translateY(-110vh); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bg-glow { animation: none; }
+    .bg-code { display: none; }
+}
+
+
+/* En celular el texto ocupa todo el ancho: código más tenue */
+@media (max-width: 767px) {
+    .bg-code {
+        font-size: 0.7rem;
+        filter: opacity(0.55);
+    }
+}

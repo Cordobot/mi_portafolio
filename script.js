@@ -219,6 +219,7 @@ function init() {
     initScrollSpy();
     initStatusBar();
     initQuickSettings();
+    initBackground();
     initRipple();
     initYear();
     initContactForm();
@@ -446,6 +447,24 @@ function initQuickSettings() {
         if (!inside) toggleQuickSettings(false);
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleQuickSettings(false); });
+}
+
+// Fondo animado: fragmentos de código que suben lentamente
+function initBackground() {
+    const container = document.getElementById('bg-fx');
+    const words = ['@Composable', 'suspend fun', 'viewModelScope.launch', 'StateFlow<UiState>', 'Modifier.padding(16.dp)', 'LazyColumn { }', 'remember { }', '@HiltViewModel', 'flow.collect { }', 'data class', 'Room.databaseBuilder()', 'val uiState', '{ }', '</>'];
+    const count = window.innerWidth < 768 ? 10 : 22;
+    for (let i = 0; i < count; i++) {
+        const span = document.createElement('span');
+        span.className = 'bg-code';
+        span.textContent = words[i % words.length];
+        const duration = 18 + Math.random() * 20;
+        // Repartidos a lo ancho; el retraso negativo hace que ya estén en pantalla al abrir
+        span.style.left = `${(i + Math.random()) / count * 92}%`;
+        span.style.animationDuration = `${duration}s`;
+        span.style.animationDelay = `${-Math.random() * duration}s`;
+        container.appendChild(span);
+    }
 }
 
 // Snackbar
